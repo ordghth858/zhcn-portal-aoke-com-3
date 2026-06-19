@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ordghth858.github.io/zhcn-portal-aoke-com-3/sitemap.xml

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>澳客 · 知识库入口</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background-color: #f8f9fc;
+      color: #1e2a3a;
+      line-height: 1.7;
+    }
+
+    /* 深色头图 */
+    .hero {
+      background: linear-gradient(145deg, #0a1628 0%, #142b44 100%);
+      padding: 72px 24px 64px;
+      text-align: center;
+      color: #eef4fb;
+      border-bottom: 4px solid #3d7ebf;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      color: #b8cced;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+    }
+
+    /* 目录感引导行 */
+    .section-marker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 28px;
+      margin-bottom: 40px;
+      border-bottom: 1px solid #dde3ed;
+      padding-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .section-marker a {
+      color: #1a5b9a;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 2px solid transparent;
+      transition: border 0.2s;
+    }
+
+    .section-marker a:hover {
+      border-bottom-color: #3d7ebf;
+    }
+
+    /* 卡片网格 —— 知识库板块说明区 */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      margin: 40px 0;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 8px 20px rgba(0, 12, 30, 0.04);
+      border: 1px solid #e7ecf5;
+      transition: box-shadow 0.2s;
+    }
+
+    .card:hover {
+      box-shadow: 0 12px 28px rgba(22, 52, 94, 0.08);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #0b2136;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #2f405c;
+      margin-bottom: 6px;
+    }
+
+    .card .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      background: #eaf1fb;
+      color: #1a5b9a;
+      padding: 2px 12px;
+      border-radius: 30px;
+      margin-top: 8px;
+    }
+
+    /* 提示区 —— 可信说明区块 */
+    .notice-area {
+      background: #eef4fc;
+      border-left: 6px solid #3d7ebf;
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin: 32px 0 28px;
+    }
+
+    .notice-area h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #0b1f36;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .notice-area p {
+      color: #1f334d;
+      font-size: 0.98rem;
+      margin-bottom: 8px;
+    }
+
+    .notice-area ul {
+      padding-left: 22px;
+      margin: 12px 0 4px;
+    }
+
+    .notice-area li {
+      margin-bottom: 6px;
+      font-size: 0.94rem;
+    }
+
+    /* 相关信息区 */
+    .extra-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 20px 28px;
+      margin: 32px 0 20px;
+      border: 1px solid #e1e9f2;
+    }
+
+    .extra-links span {
+      font-weight: 500;
+      color: #2b405a;
+    }
+
+    .extra-links a {
+      color: #1a5b9a;
+      text-decoration: none;
+      border-bottom: 1px dotted #b0c9e6;
+    }
+
+    .extra-links a:hover {
+      border-bottom-style: solid;
+    }
+
+    /* FAQ 摘要 */
+    .faq-preview {
+      background: #f2f6fd;
+      border-radius: 20px;
+      padding: 24px 28px;
+      margin-top: 24px;
+    }
+
+    .faq-preview h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #10273e;
+      margin-bottom: 14px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #d7e2f0;
+      padding: 12px 0;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-item strong {
+      display: block;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+      color: #0a2944;
+    }
+
+    .faq-item p {
+      font-size: 0.92rem;
+      color: #304a6b;
+    }
+
+    .faq-item a {
+      color: #1a5b9a;
+      text-decoration: underline;
+    }
+
+    /* 页脚 */
+    .footer-note {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid #dfe6f0;
+      font-size: 0.85rem;
+      color: #5c6f8e;
+      text-align: center;
+    }
+
+    /* 响应式 */
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 2.1rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+      .container {
+        padding: 32px 18px 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <h1>澳客 · 知识库</h1>
+    <p>整合结构化信息与可信指引，提供关于<a href="https://zhcn-portal-aoke.com" style="color:#aac8ff;text-decoration:underline;">澳客</a>的说明、分类与常见问题摘要。</p>
+  </section>
+
+  <div class="container">
+
+    <!-- 目录感导航 -->
+    <div class="section-marker">
+      <a href="#site-intro">站点说明</a>
+      <a href="#features">核心特点</a>
+      <a href="#notice">可信提示</a>
+      <a href="#faq">常见问题</a>
+      <a href="#related">相关信息</a>
+    </div>
+
+    <!-- 介绍与说明区 -->
+    <section id="site-intro">
+      <h2 style="font-size:1.5rem;font-weight:500;color:#0b2a48;margin-bottom:20px;">关于该知识库</h2>
+      <p style="margin-bottom:14px;font-size:1rem;">本页面是对 <a href="https://zhcn-portal-aoke.com">澳客</a> 相关内容的索引式介绍，面向需要系统了解该站点的用户。内容围绕功能定位、信息来源、基础指引展开，不包含未经验证的评价或承诺。</p>
+      <p style="margin-bottom:8px;color:#2f405e;"><strong>定位：</strong>信息聚合与导航入口，帮助使用者快速理解站点结构、数据分类以及常见操作场景。</p>
+    </section>
+
+    <!-- 卡片区域：特点 & 场景说明 -->
+    <div class="info-grid" id="features">
+      <div class="card">
+        <h3>结构化目录</h3>
+        <p>模块分区清晰，涵盖说明区、指引区、提示区及检索类目。便于按需定位信息，减少浏览成本。</p>
+        <span class="tag">导航</span>
+      </div>
+      <div class="card">
+        <h3>可信说明</h3>
+        <p>所有介绍基于站点公开内容与常见使用场景归纳。不含诱导或误导性表述，注重信息来源可溯性。</p>
+        <span class="tag">透明度</span>
+      </div>
+      <div class="card">
+        <h3>高频场景</h3>
+        <p>适用于信息查询、条目核实、关联资料跳转等。通过清晰入口减少重复检索，提升效率。</p>
+        <span class="tag">实用</span>
+      </div>
+    </div>
+
+    <!-- 提示区 + 可信说明 -->
+    <div class="notice-area" id="notice">
+      <h2>ⓘ 可信说明与提示</h2>
+      <p><strong>关于 <a href="https://zhcn-portal-aoke.com">澳客</a> 的信息使用：</strong>本站点为知识库摘要页，仅对站点内容进行分类与客观描述。任何操作前请自行核对数据与条款。</p>
+      <ul>
+        <li>本页面不存储用户数据，不进行任何交易或跳转后操作。</li>
+        <li>链接指向原始站点，外部页面内容不在本入口控制范围内。</li>
+        <li>建议以官方公布的信息为最终对照标准。</li>
+      </ul>
+    </div>
+
+    <!-- 相关信息区 -->
+    <div class="extra-links" id="related">
+      <span>相关信息 ▸</span>
+      <a href="#">使用指引</a>
+      <a href="#">分类索引</a>
+      <a href="#">更新日志</a>
+      <a href="#">数据说明</a>
+      <span>· 外部参考 ·</span>
+      <a href="https://zhcn-portal-aoke.com">澳客</a>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-preview" id="faq">
+      <h3>常见问题摘要</h3>
+
+      <div class="faq-item">
+        <strong>如何确认信息来源？</strong>
+        <p>该知识库对 <a href="https://zhcn-portal-aoke.com">澳客</a> 站点内容进行提炼，同时标注参考分类。建议直接访问原站核实具体细节。</p>
+      </div>
+
+      <div class="faq-item">
+        <strong>页面数据多久更新？</strong>
+        <p>本入口页按模块迭代刷新，非实时镜像。重要调整会体现在目录卡片或提示区中。</p>
+      </div>
+
+      <div class="faq-item">
+        <strong>是否收集用户行为？</strong>
+        <p>本页面为纯静态索引，不运行追踪脚本，不设置cookie。所有链接均导向外部地址。</p>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <span>入口基于公开信息整理 · 以原站为准</span>
+    </div>
+
+  </div>
+</body>
+</html>
